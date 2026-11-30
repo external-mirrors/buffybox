@@ -447,6 +447,8 @@ int main(int argc, char *argv[]) {
         exit_failure();
     }
 
+    lv_display_set_rotation(disp, cli_opts.rotation);
+
     int fd_epoll = epoll_create1(EPOLL_CLOEXEC);
     if (fd_epoll == -1) {
         bbx_log(BBX_LOG_LEVEL_ERROR, "epoll_create1() is failed");
