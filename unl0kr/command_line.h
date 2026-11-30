@@ -7,6 +7,7 @@
 #ifndef UL_COMMAND_LINE_H
 #define UL_COMMAND_LINE_H
 
+#include "lvgl/lvgl.h"
 #include "../shared/cli_common.h"
 
 #include <stdbool.h>
@@ -24,6 +25,8 @@ typedef struct {
     /* Message for a user */
     const char *message;
     bool newline;
+    /* Display rotation */
+    lv_display_rotation_t rotation;
 } ul_cli_opts;
 
 /**
