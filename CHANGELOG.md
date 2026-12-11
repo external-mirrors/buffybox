@@ -10,6 +10,7 @@ If a change only affects particular applications, they are listed in parentheses
 
 ## Unreleased
 
+- fix(f0rmz,unl0kr): Select a DRM device with connected displays instead of the first one (!97, thanks @vstoiakin)
 - feat(f0rmz,unl0kr): Support display rotation (!96, thanks @jenneron)
 
 ## 3.6.0 (2026-09-06)

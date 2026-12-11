@@ -49,7 +49,7 @@ lv_display_t *bbx_display_create(bbx_backends_backend_id_t backend_id, bbx_displ
         for (int i = 0; i < 9; i++) {
             sprintf(drm_path, "/dev/dri/card%d", i);
 
-            if (access(drm_path, F_OK) == 0) {
+            if (lv_linux_drm_set_file(disp, drm_path, -1) == LV_RESULT_OK) {
                 found = true;
                 break;
             }
@@ -59,7 +59,6 @@ lv_display_t *bbx_display_create(bbx_backends_backend_id_t backend_id, bbx_displ
             return NULL;
         }
 
-        lv_linux_drm_set_file(disp, drm_path, -1);
         break;
 #endif /* LV_USE_LINUX_DRM */
 
