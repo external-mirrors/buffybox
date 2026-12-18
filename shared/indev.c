@@ -303,7 +303,7 @@ static void add_device_extension(struct libinput_device* device) {
     else if (ext->type == BBX_INDEV_TOUCHPAD)
         num_touchpads++;
     if (num_mouses != 0 || num_touchpads != 0)
-        lv_obj_remove_flag(mouse_cursor, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(mouse_cursor, false);
 
     bbx_log(BBX_LOG_LEVEL_VERBOSE, "New input device: %s", libinput_device_get_name(device));
     return;
@@ -382,7 +382,7 @@ static void on_input_event() {
                 num_touchpads--;
             }
             if (num_mouses == 0 && num_touchpads == 0)
-                lv_obj_add_flag(mouse_cursor, LV_OBJ_FLAG_HIDDEN);
+                lv_obj_set_hidden(mouse_cursor, true);
 
             free(ext);
             break;
@@ -857,7 +857,7 @@ uint8_t bbx_indev_init(int fd_epoll, const struct bbx_indev_opts* opts) {
         bbx_log(BBX_LOG_LEVEL_ERROR, "lv_image_create() is failed");
         goto failure5;
     }
-    lv_obj_add_flag(mouse_cursor, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(mouse_cursor, true);
     lv_image_set_src(mouse_cursor, &cursor);
 
 #ifndef BBX_APP_BUFFYBOARD

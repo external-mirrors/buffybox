@@ -488,7 +488,7 @@ int main(int argc, char *argv[]) {
     lv_obj_t *screen = lv_screen_active();
     lv_theme_apply(screen);
     lv_obj_set_flex_flow(screen, LV_FLEX_FLOW_COLUMN);
-    lv_obj_remove_flag(screen, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_scrollable(screen, false);
 
     /* Configure header */
     bbx_header_config_t header_config;
@@ -498,10 +498,9 @@ int main(int argc, char *argv[]) {
 
     bbx_header_widgets_t header_widgets;
     lv_obj_t *header = bbx_header_create(screen, &header_config, &header_widgets);
-    lv_obj_add_flag(header, BBX_WIDGET_HEADER);
 
     /* Add theme toggle to distinguish this widget type */
-    lv_obj_add_flag(header, BBX_WIDGET_HEADER);
+    lv_obj_set_user_flag(header, BBX_WIDGET_HEADER, true);
     lv_theme_apply(header);
 
     /* Attach callbacks */

@@ -228,7 +228,7 @@ static void apply_theme_cb(lv_theme_t *theme, lv_obj_t *obj) {
         return;
     }
 
-    if (lv_obj_has_flag(obj, BBX_WIDGET_HEADER)) {
+    if (lv_obj_get_user_flag(obj, BBX_WIDGET_HEADER)) {
         lv_obj_add_style(obj, &(styles.header), 0);
 #if LV_USE_FLEX
         lv_obj_set_flex_flow(obj, LV_FLEX_FLOW_ROW);
@@ -365,7 +365,7 @@ static void keyboard_draw_task_added_cb(lv_event_t *event) {
 
 void bbx_theme_prepare_keyboard(lv_obj_t *keyboard) {
     lv_obj_add_event_cb(keyboard, keyboard_draw_task_added_cb, LV_EVENT_DRAW_TASK_ADDED, NULL);
-    lv_obj_add_flag(keyboard, LV_OBJ_FLAG_SEND_DRAW_TASK_EVENTS);
+    lv_obj_set_send_draw_task_events(keyboard, true);
 }
 
 void bbx_theme_apply(const bbx_theme *theme) {
@@ -384,5 +384,5 @@ void bbx_theme_apply(const bbx_theme *theme) {
     init_styles(theme);
 
     lv_obj_report_style_change(NULL); /* Update existing objects */
-    lv_display_set_theme(NULL, &lv_theme); /* Set a theme for future objects */
+    lv_display_set_theme(lv_display_get_default(), &lv_theme); /* Set a theme for future objects */
 }

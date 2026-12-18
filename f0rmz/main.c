@@ -563,7 +563,7 @@ static void show_intro_screen(void) {
 
     bbx_header_widgets_t header_widgets;
     lv_obj_t *header = bbx_header_create(screen, &header_config, &header_widgets);
-    lv_obj_add_flag(header, BBX_WIDGET_HEADER);
+    lv_obj_set_user_flag(header, BBX_WIDGET_HEADER, true);
     lv_theme_apply(header);
 
     /* Attach callbacks */
@@ -627,7 +627,7 @@ static void show_form_screen(void) {
 
     bbx_header_widgets_t header_widgets;
     lv_obj_t *header = bbx_header_create(lv_screen_active(), &header_config, &header_widgets);
-    lv_obj_add_flag(header, BBX_WIDGET_HEADER);
+    lv_obj_set_user_flag(header, BBX_WIDGET_HEADER, true);
     lv_theme_apply(header);
 
     /* Attach callbacks */
@@ -650,7 +650,7 @@ static void show_form_screen(void) {
     lv_obj_set_flex_flow(form_container, LV_FLEX_FLOW_COLUMN);
     lv_obj_set_flex_align(form_container, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
     lv_obj_set_style_pad_all(form_container, 40, LV_PART_MAIN);
-    lv_obj_remove_flag(form_container, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_scrollable(form_container, false);
 
     /* Field label */
     lv_obj_t *label = lv_label_create(form_container);
@@ -708,9 +708,9 @@ static void show_form_screen(void) {
     lv_obj_center(prev_label);
     lv_obj_add_event_cb(prev_btn, prev_btn_clicked_cb, LV_EVENT_CLICKED, NULL);
     if (current_field_index == 0) {
-        lv_obj_add_flag(prev_btn, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(prev_btn, true);
     } else {
-        lv_obj_remove_flag(prev_btn, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(prev_btn, false);
     }
 
     /* Spacer to push Next to the right */
@@ -763,7 +763,7 @@ static void show_summary_screen(void) {
 
     bbx_header_widgets_t header_widgets;
     lv_obj_t *header = bbx_header_create(lv_screen_active(), &header_config, &header_widgets);
-    lv_obj_add_flag(header, BBX_WIDGET_HEADER);
+    lv_obj_set_user_flag(header, BBX_WIDGET_HEADER, true);
     lv_theme_apply(header);
     lv_obj_add_event_cb(header_widgets.theme_toggle_btn, toggle_theme_btn_clicked_cb, LV_EVENT_CLICKED, NULL);
 
@@ -791,7 +791,7 @@ static void show_summary_screen(void) {
         lv_obj_t *item_container = lv_obj_create(item_btn);
         lv_obj_set_flex_flow(item_container, LV_FLEX_FLOW_COLUMN);
         lv_obj_set_width(item_container, LV_PCT(100));
-        lv_obj_add_flag(item_container, LV_OBJ_FLAG_EVENT_BUBBLE);
+        lv_obj_set_event_bubble(item_container, true);
 
         lv_obj_t *label = lv_label_create(item_container);
         lv_label_set_text(label, field->label ? field->label : field->name);
@@ -921,7 +921,7 @@ int main(int argc, char *argv[]) {
     lv_obj_t *screen = lv_screen_active();
     lv_theme_apply(screen);
     lv_obj_set_flex_flow(screen, LV_FLEX_FLOW_COLUMN);
-    lv_obj_remove_flag(screen, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_scrollable(screen, false);
 
     /* Initialise theme */
     set_theme(is_alternate_theme);

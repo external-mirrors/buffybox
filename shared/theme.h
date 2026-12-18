@@ -12,7 +12,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define BBX_WIDGET_HEADER LV_OBJ_FLAG_USER_1
+#define BBX_WIDGET_HEADER 0
 
 /**
  * Theming structs
